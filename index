@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<title>💌 Coupon Book For หม่อน</title>
+
+
+
+<style>
+
+
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+}
+
+
+
+body{
+
+background:linear-gradient(180deg,#ffd9e8,#fff5f8);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+height:100vh;
+
+overflow:hidden;
+
+}
+
+
+
+.container{
+
+width:95%;
+
+max-width:420px;
+
+background:white;
+
+border-radius:28px;
+
+padding:20px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+text-align:center;
+
+animation:fade .5s;
+
+}
+
+
+
+@keyframes fade{
+
+from{opacity:0;transform:translateY(20px);}
+
+to{opacity:1;}
+
+}
+
+
+
+h1{
+
+color:#ff4d88;
+
+font-size:28px;
+
+margin-bottom:8px;
+
+}
+
+
+
+.sub{
+
+color:#777;
+
+margin-bottom:20px;
+
+}
+
+
+
+img{
+
+width:100%;
+
+border-radius:20px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+
+
+.page{
+
+margin:18px;
+
+font-size:18px;
+
+color:#ff5a93;
+
+font-weight:bold;
+
+}
+
+
+
+button{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:18px;
+
+font-size:18px;
+
+margin-top:10px;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+
+
+button:active{
+
+transform:scale(.96);
+
+}
+
+
+
+.use{
+
+background:#ff5f99;
+
+color:white;
+
+}
+
+
+
+.next{
+
+background:#ececec;
+
+}
+
+
+
+.used{
+
+background:#999 !important;
+
+}
+
+
+
+#popup{
+
+position:fixed;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+display:none;
+
+box-shadow:0 10px 35px rgba(0,0,0,.25);
+
+z-index:999;
+
+text-align:center;
+
+width:280px;
+
+}
+
+
+
+#popup button{
+
+margin-top:15px;
+
+}
+
+
+
+.heart{
+
+position:fixed;
+
+font-size:26px;
+
+animation:fly 1.5s linear forwards;
+
+pointer-events:none;
+
+}
+
+
+
+@keyframes fly{
+
+
+
+0%{
+
+opacity:1;
+
+transform:translateY(0) scale(1);
+
+}
+
+
+
+100%{
+
+opacity:0;
+
+transform:translateY(-220px) scale(2);
+
+}
+
+
+
+}
+
+
+
+</style>
+
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+<h1>💌 Coupon Book</h1>
+
+
+
+<div class="sub">
+
+For หม่อน ❤️
+
+</div>
+
+
+
+<img id="photo" src="images/1.jpg">
+
+
+
+<div class="page" id="page">
+
+ใบที่ 1 / 16
+
+</div>
+
+
+
+<button class="use" id="useBtn">
+
+❤️ ใช้คูปอง
+
+</button>
+
+
+
+<button class="next" onclick="prevCard()">
+
+⬅️ ก่อนหน้า
+
+</button>
+
+
+
+<button class="next" onclick="nextCard()">
+
+➡️ ถัดไป
+
+</button>
+
+
+
+</div>
+
+
+
+<div id="popup">
+
+
+
+<h2>ใช้คูปองนี้?</h2>
+
+
+
+<p style="margin-top:10px">
+
+หลังจากกดแล้วจะใช้ซ้ำไม่ได้ 🤭
+
+</p>
+
+
+
+<button class="use" onclick="confirmUse()">
+
+ยืนยัน ❤️
+
+</button>
+
+
+
+<button class="next" onclick="closePopup()">
+
+ยกเลิก
+
+</button>
+
+
+
+</div>
+
+
+
+<script>
+
+
+
+const total = 16;
+
+let current = 1;
+
+
+
+const photo = document.getElementById("photo");
+
+const page = document.getElementById("page");
+
+const useBtn = document.getElementById("useBtn");
+
+const popup = document.getElementById("popup");
+
+
+
+function loadCard(){
+
+
+
+    photo.src = "images/" + current + ".jpg";
+
+    page.innerHTML = "ใบที่ " + current + " / " + total;
+
+
+
+    if(localStorage.getItem("coupon"+current)){
+
+
+
+        useBtn.innerHTML="✅ ใช้แล้ว";
+
+        useBtn.disabled=true;
+
+        useBtn.className="used";
+
+
+
+    }else{
+
+
+
+        useBtn.innerHTML="❤️ ใช้คูปอง";
+
+        useBtn.disabled=false;
+
+        useBtn.className="use";
+
+
+
+    }
+
+
+
+}
+
+
+
+useBtn.onclick=function(){
+
+
+
+    popup.style.display="block";
+
+
+
+}
+
+
+
+function closePopup(){
+
+
+
+    popup.style.display="none";
+
+
+
+}
+
+
+
+function confirmUse(){
+
+
+
+    popup.style.display="none";
+
+
+
+    localStorage.setItem("coupon"+current,new Date().toLocaleString());
+
+
+
+    createHearts();
+
+
+
+    setTimeout(()=>{
+
+        alert("เย้~ รับคูปองเรียบร้อย ❤️");
+
+        loadCard();
+
+    },600);
+
+
+
+}
+
+
+
+function nextCard(){
+
+
+
+    current++;
+
+
+
+    if(current>total){
+
+
+
+        current=1;
+
+
+
+    }
+
+
+
+    loadCard();
+
+
+
+}
+
+
+
+function prevCard(){
+
+
+
+    current--;
+
+
+
+    if(current<1){
+
+
+
+        current=total;
+
+
+
+    }
+
+
+
+    loadCard();
+
+
+
+}
+
+
+
+function createHearts(){
+
+
+
+    for(let i=0;i<18;i++){
+
+
+
+        const heart=document.createElement("div");
+
+
+
+        heart.className="heart";
+
+
+
+        heart.innerHTML=["💖","💕","❤️","💗"][Math.floor(Math.random()*4)];
+
+
+
+        heart.style.left=(40+Math.random()*60)+"vw";
+
+
+
+        heart.style.top="70vh";
+
+
+
+        heart.style.fontSize=(22+Math.random()*18)+"px";
+
+
+
+        document.body.appendChild(heart);
+
+
+
+        setTimeout(()=>{
+
+
+
+            heart.remove();
+
+
+
+        },1500);
+
+
+
+    }
+
+
+
+}
+
+
+
+loadCard();
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
